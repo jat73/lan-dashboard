@@ -51,7 +51,7 @@ COPY certs/ certs/
 
 # Create non-root user (optional, for security)
 RUN groupadd -r lanuser && useradd -r -g lanuser -d /app -s /sbin/nologin lanuser \
-    && chown -R lanuser:lanuser /app /certs
+    && chown -R lanuser:lanuser /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

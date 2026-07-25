@@ -1,0 +1,79 @@
+{
+    "image": 0,
+    "title": "LAN Dashboard",
+    "description": "A futuristic, dark-themed local network monitoring dashboard displayed in a browser, with rich device discovery including ping, mDNS, ARP, and port scanning.",
+    "components": [
+        {
+            "id": "header",
+            "name": "Dashboard Header",
+            "description": "Title, status, and Scan button"
+        },
+        {
+            "id": "stats",
+            "name": "Stats Row",
+            "description": "Total, New, IP, MAC, Services, Vendors"
+        },
+        {
+            "id": "progress",
+            "name": "Progress Bar",
+            "description": "Phase indicator with animated progress bar"
+        },
+        {
+            "id": "controls",
+            "name": "Controls",
+            "description": "Scan, Stop, Reload buttons"
+        },
+        {
+            "id": "devices-grid",
+            "name": "Devices Grid",
+            "description": "Responsive grid of device cards"
+        },
+        {
+            "id": "device-card",
+            "name": "Device Card",
+            "description": "Compact card showing IP, name, type, vendor, ports"
+        },
+        {
+            "id": "new-badge",
+            "name": "New Device Badge",
+            "description": "Animated badge for newly discovered devices"
+        },
+        {
+            "id": "device-icons",
+            "name": "Device Type Icons",
+            "description": "SVG icons for each device type"
+        },
+        {
+            "id": "vendor-badge",
+            "name": "Vendor Badge",
+            "description": "Purple badge for vendor name on card"
+        },
+        {
+            "id": "ports-display",
+            "name": "Ports Column",
+            "description": "Compact display of open service ports"
+        },
+        {
+            "id": "empty-state",
+            "name": "Empty State",
+            "description": "Centered message when no devices are found"
+        }
+    ],
+    "colorScheme": {
+        "primary": "Dark (scales to 5-10 colors)",
+        "secondary": "scales to 5-10 colors"
+    },
+    "styles": {
+        "typography": {
+            "fontScale": 1.07
+        },
+        "borderWidth": {
+            "scale": 1
+        }
+    },
+    "exportSettings": {
+        "format": "tailwind-html",
+        "resolution": "desktop",
+        "viewport": 960
+    }
+}

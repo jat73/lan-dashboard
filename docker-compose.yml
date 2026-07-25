@@ -1,0 +1,42 @@
+# lan-dashboard / docker-compose.yml
+# Deploy to Raspberry Pi, macOS, Linux, or Windows with Docker
+#
+# Usage:
+#   docker compose up -d          # Start in background
+#   docker compose down           # Stop
+#   docker compose logs -f        # Follow logs
+#   docker compose up -d --scale lan-dashboard=1  # Rebuild if changed
+
+services:
+  lan-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lan-dashboard:latest
+    container_name: lan-dashboard
+    
+    # Use host network so the container sees the same network interfaces as the Pi
+    network_mode: host
+    
+    # Bind-mount device_names.json (update names/types without rebuilding)
+    volumes:
+      - ./device_names.json:/app/device_names.json:ro
+    
+    # Environment variables
+    environment:
+      - SUBNET=${SUBNET:-192.168.1}   # Network prefix — change for your LAN
+      - START=${START:-1}              # First IP to scan
+      - END=${END:-254}                # Last IP to scan
+      - PORT=${PORT:-8443}             # Dashboard port
+      - TZ=${TZ:-Europe/Berlin}        # Timezone
+    
+    # Restart if the container crashes or the Pi reboots
+    restart: unless-stopped
+    
+    # Health check (optional — useful with systemd Docker)
+    healthcheck:
+      test: ["CMD", "curl", "-f", "https://localhost:8443/api/server/status"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

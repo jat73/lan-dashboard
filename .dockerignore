@@ -1,0 +1,40 @@
+# Build artifacts
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.so
+*.egg-info/
+dist/
+build/
+
+# venv
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Git
+.git/
+.gitignore
+
+# Docs (in docs/)
+docs/*.pen
+
+# Docker build context
+*.pen
+lan_dashboard.pen
+
+# Testing
+.tox/
+.coverage
+coverage.xml
